@@ -1,6 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
   const squares = document.querySelectorAll("#board div");
   const status = document.getElementById("status");
+  const newGameButton = document.querySelector(".btn");
+  const originalMessage = status.textContent;
   let boardState = Array(9).fill("");
   let currentPlayer = "X";
   let gameOver = false;
@@ -54,4 +56,18 @@ document.addEventListener("DOMContentLoaded", function () {
 	squares[i].classList.remove("hover");
     });
   }
+  
+  newGameButton.addEventListener("click", function () {
+    for (let i = 0; i < squares.length; i++) {
+      boardState[i] = "";
+      squares[i].textContent = "";
+      squares[i].classList.remove("X");
+      squares[i].classList.remove("O");
+    }
+
+    status.textContent = originalMessage;
+    status.classList.remove("you-won");
+    currentPlayer = "X";
+    gameOver = false;
+  });
 });
